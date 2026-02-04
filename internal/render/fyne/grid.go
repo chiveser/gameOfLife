@@ -10,63 +10,50 @@ import (
 	"fyne.io/fyne/v2/container"
 )
 
-type position struct {
-	w, h int
-}
+const (
+	squareSize = float32(10.0)
+	spaceSize  = float32(2.0)
+)
 
-func newPosition(x, y int) position {
-	return position{
-		w: x,
-		h: y,
-	}
-}
-
-func cellToPoss(x, y int, squareSize, spaceSize float32) fyne.Position {
+func cellToPoss(x, y int) fyne.Position {
 	return fyne.NewPos(
 		float32(x)*(squareSize+spaceSize),
 		float32(y)*(squareSize+spaceSize),
 	)
 }
 
-func FilingWorld(world *life.World) fyne.Container {
-	container := container.NewWithoutLayout()
-	renderMap(world, container)
-	squares, positions := setFirstGen(world, container)
-	go animated(squares, positions, world)
-	return *container
+func GetCellsSize(count int) float32 {
+	return float32(count) * (squareSize + spaceSize)
 }
 
-func setFirstGen(world *life.World, container *fyne.Container) ([]*canvas.Rectangle, []position) {
-	fillColor := color.RGBA{255, 010, 024, 255}
-	squares := make([]*canvas.Rectangle, 0)
-	positions := make([]position, 0)
-	// fillColor := color.Black
+func NewContainer() *fyne.Container {
+	return container.NewWithoutLayout()
+}
 
-	for x := range world.Cells {
-		for y := range world.Cells[x] {
-			if world.Cells[x][y] == 1 {
-				positions = append(positions, newPosition(x, y))
+func PrintCells(w *life.World, container *fyne.Container) {
+	fillColor := color.RGBA{255, 010, 024, 255}
+
+	for i := range w.Cells {
+		for j := range w.Cells[i] {
+			if w.Cells[i][j] {
 				sq := canvas.NewRectangle(fillColor)
-				sq.Resize(fyne.NewSquareSize(world.SquareSize))
-				squares = append(squares, sq)
-				sq.Move(cellToPoss(x, y, world.SquareSize, world.SpaceSize))
+				sq.Resize(fyne.NewSquareSize(squareSize))
+
+				sq.Move(cellToPoss(i, j))
 				container.Add(sq)
 			}
 		}
 	}
-	return squares, positions
 }
 
-func renderMap(world *life.World, container *fyne.Container) {
-	// var i, j float32
+// func renderMap(w *life.World, container *fyne.Container) {
+// 	for i := range w.Width {
+// 		for j := range w.Height {
+// 			sq := canvas.NewRectangle(color.RGBA{100, 187, 209, 255})
+// 			sq.Resize(fyne.NewSquareSize(squareSize))
 
-	for x := range world.Cells {
-		for y := range world.Cells[x] {
-			sq := canvas.NewRectangle(color.RGBA{100, 187, 209, 255})
-			sq.Resize(fyne.NewSquareSize(world.SquareSize))
-
-			sq.Move(cellToPoss(x, y, world.SquareSize, world.SpaceSize))
-			container.Add(sq)
-		}
-	}
-}
+// 			sq.Move(cellToPoss(i, j))
+// 			container.Add(sq)
+// 		}
+// 	}
+// }
