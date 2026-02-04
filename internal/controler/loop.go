@@ -9,12 +9,13 @@ import (
 )
 
 func Start(w *life.World, c *fyne.Container) {
-	ticker := time.NewTicker(24 * time.Millisecond)
+	ticker := time.NewTicker(124 * time.Millisecond)
 	defer ticker.Stop()
 
 	for range ticker.C {
 		fyne.Do(func() {
 			c.RemoveAll()
+			f.RenderMap(w, c)
 			f.PrintCells(w, c)
 			c.Refresh()
 		})

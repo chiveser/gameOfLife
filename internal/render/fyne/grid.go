@@ -46,14 +46,14 @@ func PrintCells(w *life.World, container *fyne.Container) {
 	}
 }
 
-// func renderMap(w *life.World, container *fyne.Container) {
-// 	for i := range w.Width {
-// 		for j := range w.Height {
-// 			sq := canvas.NewRectangle(color.RGBA{100, 187, 209, 255})
-// 			sq.Resize(fyne.NewSquareSize(squareSize))
+func RenderMap(w *life.World, container *fyne.Container) {
+	for i := range w.Width {
+		for j := range w.Height {
+			sq := canvas.NewRectangle(color.RGBA{100, 187, 209, 255})
+			sq.Resize(fyne.NewSquareSize(squareSize))
 
-// 			sq.Move(cellToPoss(i, j))
-// 			container.Add(sq)
-// 		}
-// 	}
-// }
+			sq.Move(cellToPoss(i, j))
+			container.Add(sq)
+		}
+	}
+}

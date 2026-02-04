@@ -1,7 +1,5 @@
 package life
 
-import "fmt"
-
 func (w *World) Step() {
 	next := make([][]bool, w.Width)
 	for i := range next {
@@ -20,7 +18,6 @@ func (w *World) Step() {
 
 func (w *World) countNeighbors(x, y int) int {
 	count := 0
-	fmt.Println("step")
 	for dx := -1; dx <= 1; dx++ {
 		for dy := -1; dy <= 1; dy++ {
 			if dx == 0 && dy == 0 {
